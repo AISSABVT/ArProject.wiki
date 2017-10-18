@@ -16,7 +16,8 @@ basant l'afficahge inApp sur des modèles de base déjà présent ou les donnée
 ***
 Pour pouvoir faire de l'A.r sans marqueur mais par rapport à la position je me suis mis a m'entrainer sur Unity
 le code sous unity est relativement simple et en me servant de l'exemple de la doc j'ai développer une petite application permettant de récuperé les infos gps (latitude,longitude,altitude,et un timestamp)
-    using System.Collections;
+#+BEGIN_EXEMPLE
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -40,31 +41,6 @@ public class displayLocation : MonoBehaviour {
         compteur.text = cpt.ToString();
         historyShow();
     }
-    // Update is called once per frame
- //   void Update () {
- //       if (Input.location.isEnabledByUser) {
- //           if (!firtTime)
- //           {
- //               string latitude = Input.location.lastData.latitude.ToString();
- //               string longitude = Input.location.lastData.longitude.ToString();
- //               string altitude = Input.location.lastData.altitude.ToString();
-                
- //               Position = "latitude: " + latitude + "\n Logitude: " + longitude + "\n altitude: " + altitude;
- //               textToDisplay.text = Position;
- //           }
- //           else
- //           {
- //               Input.location.Start();
- //               firtTime = false;
- //           }
-            
- //       }
- //       else
- //       {
- //           //textToDisplay.text = "Gps must be active";
- //           firtTime = true;
- //       }
-	//}
     public void SaveLoc()
     {
         PlayerPrefs.SetString("location" + cpt, Position);
@@ -133,3 +109,4 @@ public class displayLocation : MonoBehaviour {
         Input.location.Stop();
     }
 }
+#+END_EXEMPLE
