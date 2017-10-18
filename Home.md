@@ -19,11 +19,11 @@ le code sous unity est relativement simple et en me servant de l'exemple de la d
 
 
     using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.UI;
 
-public class displayLocation : MonoBehaviour {
+    public class displayLocation : MonoBehaviour {
     public Text textToDisplay;
     bool firtTime = true;
     bool win = false;
