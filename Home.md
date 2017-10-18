@@ -32,6 +32,7 @@ le code sous unity est relativement simple et en me servant de l'exemple de la d
     public Text compteur;
     public GameObject history;
     public Text historyText;
+    //Donnée enregistrer réecrite à la main
     float[] values = new float[]{ 46.19575f, 6.110231f, 476, 46.19574f, 6.110183f, 479 };
     // Use this for initialization
     void Start()
