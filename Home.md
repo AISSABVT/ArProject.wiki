@@ -16,8 +16,9 @@ basant l'afficahge inApp sur des modèles de base déjà présent ou les donnée
 ***
 Pour pouvoir faire de l'A.r sans marqueur mais par rapport à la position je me suis mis a m'entrainer sur Unity
 le code sous unity est relativement simple et en me servant de l'exemple de la doc j'ai développer une petite application permettant de récuperé les infos gps (latitude,longitude,altitude,et un timestamp)
-#+BEGIN_EXEMPLE
-using System.Collections;
+
+
+    using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -109,4 +110,3 @@ public class displayLocation : MonoBehaviour {
         Input.location.Stop();
     }
 }
-#+END_EXEMPLE
