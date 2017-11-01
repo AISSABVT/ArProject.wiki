@@ -184,3 +184,7 @@ La récupération d'information sur une base de données en ligne peut se faire 
     Vector2(0.5f,0.5f));//affiche l'image récupéré en transformant la texture en sprite
        }
    }
+
+**AR**
+pistes à suivre:
+https://www.youtube.com/channel/UClm2DY6pj3ygKoKhEVr7KFw/videos
