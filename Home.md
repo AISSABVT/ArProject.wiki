@@ -155,6 +155,8 @@ La récupération d'information sur une base de données en ligne peut se faire 
     }
 
 
+***
+
 **Le code c#**
     using System.Collections;
     using System.Collections.Generic;
