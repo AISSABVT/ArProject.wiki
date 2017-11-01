@@ -116,7 +116,7 @@ le code sous unity est relativement simple et en me servant de l'exemple de la d
 La récupération d'information sur une base de données en ligne peut se faire en passant par une page php tierce qui va faire un retour des différentes information sur la base (le faire en get ou post semble le meilleur moyen de récupérer des infos sans avoir une montagne de texte à gérer, pour le get il suffit d'arranger l'url pour le post une classe fille de la WWW ,la WWWform permet d'envoyer en post). Unity possède une class "WWW" qui permet de faire ce genre de requêtes, la class se construit avec une url en attribut qui fera la requête sur la page. Le retour sera le text html de toute la page (d'où l'importance de faire une page en pur php et d'echo seulement les informations à retrouver). La class WWW permet aussi de récupérer les images présentes sur la page mais seulement en textures, elle peuvent être cependant transformée en sprite (ce qui est utiliser pour afficher les images avec l'objet image d'unity)
 
 **le code php**
-`    <?php
+    <?php
     /*
      * connection à la base de données
     */
