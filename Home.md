@@ -13,6 +13,7 @@ basant l'afficahge inApp sur des modèles de base déjà présent ou les donnée
 2. Du textes et du son.
 3. de la video.
 4. du texte et une video
+Pour ce faire le projet est décomposer en plusieures parties: le gps, pour la récupération de données gps, la récupération d'information d'une base de données  et finalement dans l'utilisation de la A.R afficher ce que la base de donnée demande quand on est proche d'un point.
 ***
 ## Données gps
 Pour pouvoir faire de l'A.r sans marqueur mais par rapport à la position je me suis mis a m'entrainer sur Unity
