@@ -185,6 +185,6 @@ La récupération d'information sur une base de données en ligne peut se faire 
        }
    }
 
-**AR**
+## AR
 pistes à suivre:
 https://www.youtube.com/channel/UClm2DY6pj3ygKoKhEVr7KFw/videos
