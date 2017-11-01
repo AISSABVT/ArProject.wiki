@@ -119,17 +119,17 @@ La récupération d'information sur une base de données en ligne peut se faire 
    /*
     * connection à la base de données
     */
-   DEFINE("DB_HOST","127.0.0.1");
-   DEFINE("DB_NAME","unityphp");
-   DEFINE("DB_USER","");
-   DEFINE("DB_PASS","");
-   //fetch sur la bd
-   $retour=getTest();
-   foreach ($retour as $value) {
+    DEFINE("DB_HOST","127.0.0.1");
+    DEFINE("DB_NAME","unityphp");
+    DEFINE("DB_USER","");
+    DEFINE("DB_PASS","");
+    //fetch sur la bd
+    $retour=getTest();
+    foreach ($retour as $value) {
        echo "ID: ".$value["id"]." Nb:".$value["num"];
-   }
-   //connexion a la base de données
-   function getConnexion(){
+    }
+    //connexion a la base de données
+    function getConnexion(){
        static $dbb=null;
        if($dbb==null){
            try{
@@ -142,40 +142,44 @@ La récupération d'information sur une base de données en ligne peut se faire 
            }
        }
        return $dbb;
-   }
-   /*
+    }
+    /*
     * Recupère les infos sur la base de donnée
     */
-   function getTest(){
+    function getTest(){
        $connexion=getConnexion();
        $request=$connexion->prepare("SELECT * FROM `tabletest`");
        $request->execute();
        $resulat=$request->fetchAll(PDO::FETCH_ASSOC);
        return $resulat;
-   }
+    }
 
 
 **Le code c#**
-   using System.Collections;
-   using System.Collections.Generic;
-   using UnityEngine;
-   using UnityEngine.UI;
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.UI;
    
-   public class liaison : MonoBehaviour {
+    public class liaison : MonoBehaviour {
        public string url = "";//url cible
        public Text text_test;//objet text dans unity
        public GameObject img_test;//plane 3d dans unity
        public Image img;//objet image dans unity
        /// <summary>
-       /// Des le début charge la page cible et une fois chargée en récupère le texte( html plein) et les images(en          textures);
+       /// Des le début charge la page cible et une fois chargée en récupère le texte( html plein) et les images(en          
+    textures);
        /// </summary>
        /// <returns></returns>
        IEnumerator Start () {
            WWW www = new WWW(url);//creation de l'objet www avec en parametre la page cible
            yield return www;//attente du chargement de la page
            text_test.text = www.text;//l'objet text dans unity affiche le texte de la page
-           Renderer renderer = img_test.GetComponent<Renderer>();//récupère le composant de rendition d'un objet 3d    (img_test ici)
-           renderer.material.mainTexture = www.texture;//applique la texture (qui est l'image chargé de la page) à l'objet    3D
-           img.sprite=Sprite.Create(www.texture, new Rect(0, 0, www.texture.width,www.texture.height), new Vector2(0.5f,    0.5f));// affiche l'image récupéré en transformant la texture en sprite
+           Renderer renderer = img_test.GetComponent<Renderer>();//récupère le composant de rendition d'un objet 3d    
+    (img_test ici)
+           renderer.material.mainTexture = www.texture;//applique la texture (qui est l'image chargé de la page) à l'objet 
+    3D
+    img.sprite=Sprite.Create(www.texture, new Rect(0, 0, www.texture.width,www.texture.height), new 
+    Vector2(0.5f,0.5f));//affiche l'image récupéré en transformant la texture en sprite
        }
    }
