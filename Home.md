@@ -153,6 +153,8 @@ La récupération d'information sur une base de données en ligne peut se faire 
        $resulat=$request->fetchAll(PDO::FETCH_ASSOC);
        return $resulat;
    }
+
+
 **Le code c#**
    using System.Collections;
    using System.Collections.Generic;
