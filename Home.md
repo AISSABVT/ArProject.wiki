@@ -14,6 +14,7 @@ basant l'afficahge inApp sur des modèles de base déjà présent ou les donnée
 3. de la video.
 4. du texte et une video
 ***
+## Données gps
 Pour pouvoir faire de l'A.r sans marqueur mais par rapport à la position je me suis mis a m'entrainer sur Unity
 le code sous unity est relativement simple et en me servant de l'exemple de la doc j'ai développer une petite application permettant de récuperé les infos gps (latitude,longitude,altitude,et un timestamp)
 
@@ -107,5 +108,72 @@ le code sous unity est relativement simple et en me servant de l'exemple de la d
 
         // Stop service if there is no need to query location updates continuously
         Input.location.Stop();
+    }
+}
+
+## Récupération d'info sur internet
+La récupération d'information sur une base de données en ligne peut se faire en passant par une page php tierce qui va faire un retour des différentes information sur la base (le faire en get semble le meilleur moyen de récupérer des infos sans avoir une montagne de texte à gérer). Unity possède une class "WWW" qui permet de faire ce genre de requêtes, la class se construit avec une url en attribut qui fera la requête sur la page. Le retour sera le text html de toute la page (d'où l'importance de faire une page en pur php et d'echo seulement les informations à retrouver). La class WWW permet aussi de récupérer les images présentes sur la page mais seulement en textures, elle peuvent être cependant transformée en sprite (ce qui est utiliser pour afficher les images avec l'objet image d'unity)
+
+**le code php**
+<?php
+/*
+ * connection à la base de données
+ */
+DEFINE("DB_HOST","127.0.0.1");
+DEFINE("DB_NAME","unityphp");
+DEFINE("DB_USER","");
+DEFINE("DB_PASS","");
+//fetch sur la bd
+$retour=getTest();
+foreach ($retour as $value) {
+    echo "ID: ".$value["id"]." Nb:".$value["num"];
+}
+//connexion a la base de données
+function getConnexion(){
+    static $dbb=null;
+    if($dbb==null){
+        try{
+        $connectionString="mysql:host=".DB_HOST.";dbname=".DB_NAME."";
+        $dbb=new PDO($connectionString,DB_USER,DB_PASS);
+        $dbb->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+        }
+        catch(PDOException $e){
+            die('Erreur : '. $e->getMessage() );
+        }
+    }
+    return $dbb;
+}
+/*
+ * Recupère les infos sur la base de donnée
+ */
+function getTest(){
+    $connexion=getConnexion();
+    $request=$connexion->prepare("SELECT * FROM `tabletest`");
+    $request->execute();
+    $resulat=$request->fetchAll(PDO::FETCH_ASSOC);
+    return $resulat;
+}
+**Le code c#**
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class liaison : MonoBehaviour {
+    public string url = "";//url cible
+    public Text text_test;//objet text dans unity
+    public GameObject img_test;//plane 3d dans unity
+    public Image img;//objet image dans unity
+    /// <summary>
+    /// Des le début charge la page cible et une fois chargée en récupère le texte( html plein) et les images(en textures);
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator Start () {
+        WWW www = new WWW(url);//creation de l'objet www avec en parametre la page cible
+        yield return www;//attente du chargement de la page
+        text_test.text = www.text;//l'objet text dans unity affiche le texte de la page
+        Renderer renderer = img_test.GetComponent<Renderer>();//récupère le composant de rendition d'un objet 3d (img_test ici)
+        renderer.material.mainTexture = www.texture;//applique la texture (qui est l'image chargé de la page) à l'objet 3D
+        img.sprite=Sprite.Create(www.texture, new Rect(0, 0, www.texture.width,www.texture.height), new Vector2(0.5f, 0.5f));// affiche l'image récupéré en transformant la texture en sprite
     }
 }
